@@ -78,6 +78,19 @@
   .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
   .chip{font-size:.75rem;background:#0f1a30;border:1px solid var(--line);color:var(--mut);padding:2px 9px;border-radius:99px}
   .hide{display:none!important}
+  /* GALERIA */
+  .gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:18px}
+  .shot{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;cursor:zoom-in;transition:transform .15s,border-color .15s;padding:0;text-align:left;color:inherit;font:inherit}
+  .shot:hover{transform:translateY(-3px);border-color:var(--acc)}
+  .shot img{display:block;width:100%;height:200px;object-fit:cover;object-position:top left;border-bottom:1px solid var(--line)}
+  .shot b{display:block;padding:12px 14px 2px;font-size:.98rem}
+  .shot span{display:block;padding:0 14px 14px;color:var(--mut);font-size:.86rem}
+  .note{color:var(--mut);font-size:.82rem;margin-top:14px}
+  dialog.lb{border:0;padding:0;background:transparent;max-width:96vw;max-height:94vh}
+  dialog.lb::backdrop{background:rgba(3,6,14,.88)}
+  dialog.lb img{max-width:96vw;max-height:84vh;border-radius:10px;display:block}
+  dialog.lb p{color:#e6ecf7;text-align:center;margin-top:10px}
+  dialog.lb button{position:fixed;top:14px;right:18px;background:var(--card);color:var(--txt);border:1px solid var(--line);border-radius:99px;width:44px;height:44px;font-size:1.3rem;cursor:pointer}
   /* DASHBOARD DEMO */
   .dash{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:22px;margin-top:30px}
   .dash-h{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:16px}
@@ -126,6 +139,7 @@
     <div class="brand goth">José Francisco <span>V. B.</span></div>
     <ul>
       <li><a href="#proyectos">Proyectos</a></li>
+      <li><a href="#accion">En acción</a></li>
       <li><a href="#datos">Power BI</a></li>
       <li><a href="#habilidades">Habilidades</a></li>
       <li><a href="#trayectoria">Trayectoria</a></li>
@@ -341,6 +355,16 @@
   </div>
 </section>
 
+<section id="accion">
+  <div class="wrap">
+    <h2>Proyectos en acción</h2>
+    <p class="lead">Capturas reales de la infraestructura y los sistemas que administro hoy. Haz clic para verlas en grande.</p>
+    <div class="gal"><button class="shot" data-src="img/esxi.jpg" data-cap="Servidor Dell PowerEdge T550 con VMware ESXi 7"><img src="img/esxi.jpg" alt="Servidor Dell PowerEdge T550 con VMware ESXi 7" loading="lazy"><b>Servidor Dell PowerEdge T550 con VMware ESXi 7</b><span>32 CPUs Xeon Gold, 255 GB de RAM y 5 TB de almacenamiento para las máquinas virtuales de producción.</span></button><button class="shot" data-src="img/zabbix.jpg" data-cap="Monitoreo con Zabbix 8"><img src="img/zabbix.jpg" alt="Monitoreo con Zabbix 8" loading="lazy"><b>Monitoreo con Zabbix 8</b><span>Tablero global: uso de CPU y memoria, disponibilidad de 12 equipos y alertas por severidad.</span></button><button class="shot" data-src="img/proxmox-erp.jpg" data-cap="Proxmox VE 8 con el ERP web en producción"><img src="img/proxmox-erp.jpg" alt="Proxmox VE 8 con el ERP web en producción" loading="lazy"><b>Proxmox VE 8 con el ERP web en producción</b><span>Máquina virtual Ubuntu corriendo el ERP agroindustrial que desarrollo (módulo de Recursos Humanos).</span></button><button class="shot" data-src="img/powerbi.jpg" data-cap="Power BI: estado de resultados para la dirección"><img src="img/powerbi.jpg" alt="Power BI: estado de resultados para la dirección" loading="lazy"><b>Power BI: estado de resultados para la dirección</b><span>Utilidad mensual, presupuesto contra real, EBITDA y rentabilidad, con modelo de datos y medidas DAX. Cifras ocultas.</span></button><button class="shot" data-src="img/excel-tablero.jpg" data-cap="Tablero en Excel: gastos y ventas de un rancho"><img src="img/excel-tablero.jpg" alt="Tablero en Excel: gastos y ventas de un rancho" loading="lazy"><b>Tablero en Excel: gastos y ventas de un rancho</b><span>Filtros por periodo, grupo y canal; KPIs, tablas dinámicas y gráficas que se actualizan solas. Cifras ocultas.</span></button><button class="shot" data-src="img/fortigate.jpg" data-cap="Firewall Fortinet FortiGate"><img src="img/fortigate.jpg" alt="Firewall Fortinet FortiGate" loading="lazy"><b>Firewall Fortinet FortiGate</b><span>Panel de estado: IPS, antivirus, filtro web y monitoreo de CPU y memoria del perímetro.</span></button><button class="shot" data-src="img/erp-exportacion.jpg" data-cap="ERP agroindustrial: ventas de exportación"><img src="img/erp-exportacion.jpg" alt="ERP agroindustrial: ventas de exportación" loading="lazy"><b>ERP agroindustrial: ventas de exportación</b><span>Embarques, liquidaciones, merma y etapas de validación por lote. Cifras ocultas por confidencialidad.</span></button><button class="shot" data-src="img/truenas.jpg" data-cap="TrueNAS SCALE para respaldos"><img src="img/truenas.jpg" alt="TrueNAS SCALE para respaldos" loading="lazy"><b>TrueNAS SCALE para respaldos</b><span>NAS virtualizado como destino de la estrategia de respaldos 3-2-1.</span></button><button class="shot" data-src="img/proxmox-vms.jpg" data-cap="Proxmox VE 7: Windows Server 2022 virtualizado"><img src="img/proxmox-vms.jpg" alt="Proxmox VE 7: Windows Server 2022 virtualizado" loading="lazy"><b>Proxmox VE 7: Windows Server 2022 virtualizado</b><span>Servidores Windows, NAS y Zabbix consolidados en un solo nodo.</span></button></div>
+    <p class="note">Nombres de equipos, direcciones IP, números de serie y cifras de negocio se ocultaron por confidencialidad.</p>
+  </div>
+</section>
+<dialog class="lb" id="lb"><button type="button" aria-label="Cerrar" onclick="this.closest('dialog').close()">✕</button><img id="lbi" alt=""><p id="lbc"></p></dialog>
+
 <section id="datos">
   <div class="wrap">
     <h2>Así se ve un tablero hecho por mí</h2>
@@ -460,6 +484,10 @@
 
 <script>
   document.getElementById('yr').textContent = new Date().getFullYear();
+  // Galeria
+  const lb=document.getElementById('lb');
+  document.querySelectorAll('.shot').forEach(s=>s.addEventListener('click',()=>{document.getElementById('lbi').src=s.dataset.src;document.getElementById('lbc').textContent=s.dataset.cap;lb.showModal()}));
+  lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
   // Filtros de proyectos
   document.querySelectorAll('.filters button').forEach(b => b.addEventListener('click', () => {
     document.querySelectorAll('.filters button').forEach(x => x.classList.remove('on'));
