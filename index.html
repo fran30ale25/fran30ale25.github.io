@@ -89,6 +89,27 @@
   .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
   .chip{font-size:.75rem;background:#0f1a30;border:1px solid var(--line);color:var(--mut);padding:2px 9px;border-radius:99px}
   .hide{display:none!important}
+  /* CASO DE ESTUDIO */
+  .cs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin:18px 0 34px}
+  .cs-box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+  .cs-box h4{font-size:1rem;margin-bottom:8px;color:var(--acc2)}
+  .cs-box p,.cs-box li{color:var(--mut);font-size:.93rem}
+  .cs-box ul{list-style:none}.cs-box li{padding-left:16px;position:relative;margin:5px 0}
+  .cs-box li::before{content:"▸";position:absolute;left:0;color:var(--acc)}
+  h3.cs{font-size:1.25rem;margin:8px 0 4px}
+  .flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0 30px}
+  .flow span{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:.88rem}
+  .flow i{color:var(--acc);font-style:normal}
+  .steps{counter-reset:s;display:grid;gap:12px;margin:16px 0 34px}
+  .steps div{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px 14px 58px;position:relative}
+  .steps div::before{content:counter(s);position:absolute;left:16px;top:14px;width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#06101f;font-weight:700;display:grid;place-items:center}
+  .steps b{display:block}.steps span{color:var(--mut);font-size:.92rem}
+  .arch{display:grid;gap:8px;margin:16px 0 34px;font-size:.9rem}
+  .arch div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .arch b{color:var(--txt)}.arch em{font-style:normal;color:var(--mut)}
+  .kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:22px 0 30px}
+  .kv div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;text-align:center}
+  .kv b{display:block;font-size:1.6rem;color:var(--acc)}.kv span{font-size:.82rem;color:var(--mut)}
   /* GALERIA */
   .gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:18px}
   .shot{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;cursor:zoom-in;transition:transform .15s,border-color .15s;padding:0;text-align:left;color:inherit;font:inherit}
@@ -151,6 +172,7 @@
     <ul>
       <li><a href="#sobre-mi">Sobre mí</a></li>
       <li><a href="#proyectos">Proyectos</a></li>
+      <li><a href="#caso-erp">Caso ERP</a></li>
       <li><a href="#accion">En acción</a></li>
       <li><a href="#datos">Power BI</a></li>
       <li><a href="#habilidades">Habilidades</a></li>
@@ -344,6 +366,7 @@
           <li>Módulo de nómina y control de acceso</li>
         </ul>
         <div class="res"><b>Stack:</b> Node.js, TypeScript, Next.js y PostgreSQL.</div>
+        <a href="#caso-erp" style="margin-top:10px;font-weight:600">Ver caso de estudio completo →</a>
         <div class="chips"><span class="chip">Next.js</span><span class="chip">PostgreSQL</span><span class="chip">Proxmox</span></div>
       </article>
 
@@ -376,6 +399,86 @@
       </article>
 
     </div>
+  </div>
+</section>
+
+<section id="caso-erp">
+  <div class="wrap">
+    <h2>Caso de estudio: ERP agroindustrial a la medida</h2>
+    <p class="lead">Sistema que diseño y desarrollo para una productora agrícola de exportación (jitomate de invernadero): del invernadero hasta la venta, con nómina, compras y gasto en un solo lugar.</p>
+
+    <div class="kv">
+      <div><b>4</b><span>bloques: producción, insumos, compras y nómina</span></div>
+      <div><b>26+</b><span>pantallas operativas</span></div>
+      <div><b>~300</b><span>empleados con asistencia biométrica</span></div>
+      <div><b>2</b><span>entornos separados: desarrollo y producción</span></div>
+    </div>
+
+    <div class="cs-grid">
+      <div class="cs-box"><h4>El reto</h4><p>La operación se controlaba en hojas de cálculo separadas: recolección, empaque, ventas, gasto y nómina. No había forma de saber cuánto se recolectó por invernadero, cuánto se vendió, cuánto se perdió en merma, ni dar a la dirección una sola fuente de información confiable.</p></div>
+      <div class="cs-box"><h4>La solución</h4><p>Un ERP web construido sobre <b>Open Mercato</b> (Node.js, TypeScript, Next.js y PostgreSQL), con un módulo propio que modela el proceso real de la operación, paso por paso, y alimenta a contabilidad en lugar de reemplazarla.</p></div>
+      <div class="cs-box"><h4>Mi papel</h4><p>Levantamiento con la operación, diseño de reglas de negocio, desarrollo, infraestructura (servidor virtual, red, lectores biométricos remotos), pruebas con usuarios y puesta en marcha.</p></div>
+    </div>
+
+    <h3 class="cs">Lo que controla: del invernadero a la venta</h3>
+    <div class="flow">
+      <span>🌱 Recolección por invernadero</span><i>→</i><span>⚖️ Recepción y pesaje</span><i>→</i><span>✋ Selección manual y automática</span><i>→</i><span>📦 Corrida de empaque diaria</span><i>→</i><span>🏷️ Tarimas con QR</span><i>→</i><span>❄️ Cuartos fríos</span><i>→</i><span>🚚 Embarque y manifiesto</span><i>→</i><span>💵 Venta nacional y exportación</span>
+    </div>
+
+    <div class="cs-grid">
+      <div class="cs-box"><h4>Producción y empaque</h4><ul>
+        <li>Merma separada por etapa: al recibir y en almacén</li>
+        <li>Reproceso de producto verde con alerta de vencimiento</li>
+        <li>Rendimiento del proceso y del día, lado a lado</li>
+        <li>Armado y rearmado de tarimas caja por caja</li></ul></div>
+      <div class="cs-box"><h4>Ventas</h4><ul>
+        <li>Exportación y nacional, con precio pactado, a consignación o mínimo</li>
+        <li>Liquidaciones y estimaciones con estatus de validación</li>
+        <li>Remisión abierta hasta que llega el precio real</li>
+        <li>Pedido del cliente comparado contra lo embarcado</li></ul></div>
+      <div class="cs-box"><h4>Insumos y compras</h4><ul>
+        <li>Almacén en kilos reales, costo a promedio móvil</li>
+        <li>Salida destinada por invernadero y por área</li>
+        <li>Requisición que autoriza otra persona, orden y recepción parcial</li>
+        <li>Movimientos fuera de periodo solo con autorización y alerta</li></ul></div>
+      <div class="cs-box"><h4>Nómina y asistencia</h4><ul>
+        <li>Lectores faciales remotos que envían sus checadas al servidor</li>
+        <li>Turnos, guardias 24×24, retardos por minuto y bonos</li>
+        <li>Incidencias, vacaciones, permisos y finiquitos</li>
+        <li>Cierre semanal que congela el reporte</li></ul></div>
+      <div class="cs-box"><h4>Gasto y analítica</h4><ul>
+        <li>Libro de gasto por destino: invernadero, empaque, taller, oficinas</li>
+        <li>La nómina entra sola al gasto al cerrar la semana</li>
+        <li>Siguiente: tablero para dirección con costo contra venta, margen, EBITDA y EBIT</li></ul></div>
+    </div>
+
+    <h3 class="cs">Cómo lo construyo</h3>
+    <div class="steps">
+      <div><b>Levantamiento con quien opera</b><span>Juntas con empaque, almacén, recursos humanos y dirección. Cada regla de negocio se confirma con quien hace el trabajo antes de programarla.</span></div>
+      <div><b>Desarrollo por módulos en un entorno de pruebas</b><span>Cada pantalla se prueba primero con información real en un entorno de desarrollo, separado del de producción.</span></div>
+      <div><b>Validación y ajuste con los usuarios</b><span>Se corrige lo que no refleja la operación real antes de pasar a producción. Más barato arreglarlo con el sistema vacío que con datos dentro.</span></div>
+      <div><b>Arranque en limpio y carga histórica</b><span>Existencias en cero, catálogos conservados y carga del año transacción por transacción para tener historia comparable.</span></div>
+      <div><b>Guía dentro del sistema</b><span>Instrucciones paso a paso en lenguaje operativo, en la misma pantalla donde se captura, en lugar de un manual aparte.</span></div>
+    </div>
+
+    <h3 class="cs">Arquitectura</h3>
+    <div class="arch">
+      <div><b>Aplicación</b><em>Open Mercato · Node.js · TypeScript · Next.js · módulo propio sobre el núcleo</em></div>
+      <div><b>Base de datos</b><em>PostgreSQL · libro de movimientos: la existencia se calcula, no se guarda</em></div>
+      <div><b>Servidor</b><em>Ubuntu Server virtualizado en Proxmox VE · respaldos 3-2-1</em></div>
+      <div><b>Red y publicación</b><em>Servidores en sitio publicados a internet con IP virtual (redirección de puertos) en FortiGate · nombres por DNS dinámico · sitio remoto por internet satelital</em></div>
+      <div><b>Dispositivos</b><em>Terminales de reconocimiento facial que envían checadas al servidor · etiquetas QR por tarima</em></div>
+      <div><b>Seguridad</b><em>Roles y permisos por área · quien pide no autoriza · bitácora de quién hizo cada cambio y por qué</em></div>
+    </div>
+
+    <h3 class="cs">Decisiones de diseño que hicieron la diferencia</h3>
+    <div class="cs-grid">
+      <div class="cs-box"><p><b>Movimientos, no saldos.</b> Cada entrada y salida queda registrada; la existencia se calcula. Así siempre se puede explicar de dónde salió una cifra.</p></div>
+      <div class="cs-box"><p><b>Avisar en vez de bloquear.</b> Si un embarque no cumple el pedido, el sistema avisa y pide el motivo, pero no detiene la operación.</p></div>
+      <div class="cs-box"><p><b>Alimentar a contabilidad, no reemplazarla.</b> El ERP aporta costeo, rentabilidad y reportes; el contador sigue en su sistema.</p></div>
+      <div class="cs-box"><p><b>Separación de funciones.</b> Quien pide una compra no la autoriza, y compras no tiene más permisos de los necesarios.</p></div>
+    </div>
+    <p class="note">Estado: en arranque de captura en firme (diciembre 2026). Nombres de la empresa, clientes y cifras omitidos por confidencialidad. Capturas en la sección <a href="#accion">Proyectos en acción</a>.</p>
   </div>
 </section>
 
